@@ -1,4 +1,12 @@
-# pnai
+<p align="center"><img src="docs/assets/banner.png" alt="pnai: Run shell commands in a simple loop and get structured results" width="880"></p>
+
+<p align="center"><strong>Run shell commands in a simple loop and get structured results</strong></p>
+
+<p align="center"><a href="https://github.com/conao3/python-pnai/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-pnai?style=flat" alt="GitHub stars"></a></p>
+
+<p align="center"><a href="#installation">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
+
+<h1>pnai</h1>
 
 A minimal REPL for executing shell commands with structured results.
 
