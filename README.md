@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/assets/banner.png" alt="pnai: Run shell commands in a simple loop and get structured results" width="880"></p>
+<p align="center"><img src="docs/assets/banner.png" alt="pnai: A tiny REPL that runs shell commands and wraps each result in a Pydantic model" width="880"></p>
 
-<p align="center"><strong>Run shell commands in a simple loop and get structured results</strong></p>
+<p align="center"><strong>A tiny REPL that runs shell commands and wraps each result in a Pydantic model</strong></p>
 
 <p align="center"><a href="https://github.com/conao3/python-pnai/stargazers"><img src="https://img.shields.io/github/stars/conao3/python-pnai?style=flat" alt="GitHub stars"></a></p>
 
