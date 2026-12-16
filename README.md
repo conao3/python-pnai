@@ -28,26 +28,64 @@ poetry add pnai
 
 ## Usage
 
-Start the REPL:
+Start the REPL with either installed entry point:
 
 ```bash
 pnai
+python -m pnai
 ```
 
-Then enter any shell command at the prompt:
+Then enter a shell command at the prompt:
 
-```
-pnai> ls -la
+```text
 pnai> echo "Hello, World!"
+Hello, World!
 pnai> pwd
 ```
 
-Exit with `Ctrl+C` or `Ctrl+D`.
+Blank lines are ignored. Each command starts a separate shell, so changes from
+`cd` or `export` do not carry over to the next prompt. A nonzero exit status
+does not end the session. Exit with Ctrl+C or Ctrl+D (Ctrl+Z then Enter for EOF
+on Windows).
 
-## Requirements
+Use `pnai --status` to show each command's exit status on stderr. For example,
+`exit 7` shows `[exit 7]` and returns to the prompt. Command output still
+streams to its usual destination.
+
+## Python API
+
+Use `pnai.rep.eval_` to get a Pydantic `Result` wrapping a
+`subprocess.CompletedProcess`:
+
+```python
+from pnai.rep import eval_
+
+result = eval_("echo Hello", capture_output=True)
+print(result.proc.returncode)       # 0
+print(result.proc.stdout.strip())   # b'Hello'
+print(result.proc.stderr)           # b''
+```
+
+Without `capture_output=True`, the command inherits stdout and stderr and the
+corresponding result fields are `None`. With capture enabled, the fields
+contain raw bytes, including `b""` for an empty stream. A nonzero exit status
+is returned rather than raised. `pnai.rep.rep` accepts the same capture option
+and returns a string representation instead of the model.
+
+pnai runs shell syntax as entered. Only pass commands you trust; do not build
+command strings from untrusted input.
+
+## Requirements and tests
 
 - Python 3.11+
-- Pydantic 2.3+
+- Pydantic >=2.14.3,<3
+
+With the package and its dependencies installed, run the offline test suite
+using the standard library:
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## License
 
